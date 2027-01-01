@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rail deck financing · Plan for Chicago 2030</title>
+    <link rel="stylesheet" href="css/investment.css" />
+    <script defer src="data/capital.js"></script>
+    <script defer src="js/rail-deck.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="index.html"
+          ><span aria-hidden="true">✶ ✶ ✶ ✶</span> Plan for Chicago 2030</a
+        >
+        <a href="investment.html">Calculator</a><a href="map.html">Parcel map</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Illustrative scenario</div>
+          <h1>Rail deck financing</h1>
+          <p>
+            This independent example uses hypothetical income and tax assumptions.
+            <a href="investment.html">Return to the Chicago optimizer</a>.
+          </p>
+        </div>
+        <div class="tools">
+          <button id="reset">↺ &nbsp;Reset</button>
+          <button id="download">↓ &nbsp;Export inputs</button>
+        </div>
+      </div>
+      <div class="layout">
+        <aside>
+          <h2>Project assumptions</h2>
+          <p>Use constant dollars. M denotes millions.</p>
+          <form id="assumptions"></form>
+        </aside>
+        <div>
+          <p id="warning" role="alert" hidden></p>
+          <div id="ledgers" class="results">
+            <section class="hero">
+              <div class="total">
+                <div class="eyebrow">Funding gap after tax financing</div>
+                <strong id="npv" aria-live="polite"></strong>
+                <div id="horizon"></div>
+              </div>
+              <div class="metrics">
+                <div>Completed value<strong id="completed"></strong></div>
+                <div>Land bid<strong id="land"></strong></div>
+                <div>TIF value<strong id="tif"></strong></div>
+              </div>
+            </section>
+            <section class="panel">
+              <h2>Developer &amp; funding</h2>
+              <p id="private"></p>
+              <p id="required"></p>
+              <p>
+                Tax increment financing (TIF) redirects part of city taxes. Negative land bids represent
+                subsidies. A negative gap indicates a surplus.
+              </p>
+            </section>
+            <section class="panel">
+              <h2>Government cash flows</h2>
+              <p id="fiscal"></p>
+              <div id="taxBars"></div>
+              <p id="unallocated"></p>
+            </section>
+            <section class="panel">
+              <h2>Social net present value</h2>
+              <p id="social"></p>
+              <div id="socialBars"></div>
+              <p id="breakEven"></p>
+              <p>
+                Count benefits outside property values only. The calculation treats taxes and subsidies
+                as transfers. Keep social value separate from funding gaps and fiscal returns.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">
+        The example assumes public control of development rights and year-end cash flows. It omits
+        construction phasing, absorption, debt service and uncertainty. Use the JSON export with
+        <code>python -m src.rail_deck_economics --scenario rail-deck.json</code>.
+      </p>
+    </main>
+  </body>
+</html>

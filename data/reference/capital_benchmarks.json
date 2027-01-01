@@ -1,0 +1,34 @@
+{
+  "Near South Side": {
+    "buildings": 9,
+    "pins": 22,
+    "board_2023": 173.92,
+    "low": 194.64,
+    "value": 253.76,
+    "high": 272.96
+  },
+  "Loop": {
+    "buildings": 29,
+    "pins": 68,
+    "board_2023": 200.72,
+    "low": 220.11,
+    "value": 280.46,
+    "high": 346.76
+  },
+  "Near West Side": {
+    "buildings": 33,
+    "pins": 119,
+    "board_2023": 188.35,
+    "low": 180.69,
+    "value": 238.65,
+    "high": 254.09
+  },
+  "Near North Side": {
+    "buildings": 53,
+    "pins": 143,
+    "board_2023": 203.57,
+    "low": 253.11,
+    "value": 291.9,
+    "high": 334.72
+  }
+}

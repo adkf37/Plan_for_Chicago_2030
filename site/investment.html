@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Capital investment calculator · Plan for Chicago 2030</title>
+    <link rel="stylesheet" href="css/investment.css" />
+    <script defer src="data/capital.js"></script>
+    <script defer src="js/capital-model.js"></script>
+    <script defer src="js/investment.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="index.html"
+          ><span aria-hidden="true">✶ ✶ ✶ ✶</span> Plan for Chicago 2030</a
+        >
+        <a href="index.html">Policy brief</a><a href="map.html">Parcel map</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Rail deck study</div>
+          <h1>Capital investment calculator</h1>
+          <p>
+            Test land creation, density and transit access, or
+            <a href="rail-deck.html">model public financing</a>.
+          </p>
+        </div>
+        <div class="tools">
+          <button id="reset">↺ &nbsp;Reset</button>
+          <button id="download">↓ &nbsp;Export JSON</button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to calculate scenarios.</noscript>
+      <div class="layout">
+        <aside>
+          <h2>Project assumptions</h2>
+          <label for="market">Comparable area</label>
+          <select id="market"></select>
+          <p id="sample"></p>
+          <div id="design"></div>
+          <details open>
+            <summary>Development economics</summary>
+            <div id="economics"></div>
+          </details>
+          <details>
+            <summary>Public costs &amp; benefits</summary>
+            <div id="public"></div>
+          </details>
+          <details>
+            <summary>Optimization limits</summary>
+            <div id="limits"></div>
+          </details>
+        </aside>
+        <div class="results">
+          <section class="hero" aria-label="Scenario results">
+            <div class="total">
+              <div class="eyebrow">Social net present value</div>
+              <strong id="npv" aria-live="polite"></strong>
+              <div id="horizon"></div>
+            </div>
+            <svg id="district" viewBox="0 0 365 196" aria-hidden="true"></svg>
+            <div class="metrics">
+              <div>Residual land bid<strong id="residual"></strong></div>
+              <div>Infrastructure<strong id="capital"></strong></div>
+              <div><span id="gapLabel">Funding gap</span><strong id="gap"></strong></div>
+            </div>
+          </section>
+          <p id="warning" hidden></p>
+          <section class="panel">
+            <h2>Social value by acreage</h2>
+            <p id="chartNote"></p>
+            <div class="legend">
+              <span>Your density &amp; access</span><span>Best within limits</span>
+            </div>
+            <svg id="chart" role="img" aria-label="Social NPV by acres of land created"></svg>
+            <details class="table">
+              <summary>View chart data</summary>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Acres</th>
+                    <th>Yours</th>
+                    <th>Best</th>
+                    <th>Best FAR</th>
+                    <th>Access</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </details>
+            <div class="choice">
+              <div class="eyebrow">Optimal scenario</div>
+              <h3 id="choice"></h3>
+              <p id="comparison"></p>
+              <p id="switch"></p>
+              <button id="apply"></button>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>What drives social value?</h2>
+            <p>Present values relative to no build. Costs appear to the left of zero.</p>
+            <div id="bars"></div>
+            <p id="threshold"></p>
+          </section>
+        </div>
+      </div>
+      <section class="panel benchmarks">
+        <h2>Chicago comparison areas</h2>
+        <p>
+          Each row uses your project design and the area's median 2024 value. Select an area to load its
+          median.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Community area</th>
+                <th>Buildings</th>
+                <th>2023 Board¹</th>
+                <th>2024 median</th>
+                <th>Middle 50%</th>
+                <th>Residual bid</th>
+              </tr>
+            </thead>
+            <tbody id="markets"></tbody>
+          </table>
+        </div>
+        <p>
+          ¹ Market equivalent from 2023 Board of Review assessments. Values and ranges are per building
+          square foot. Bids are project totals before infrastructure.
+        </p>
+      </section>
+      <section class="panel benchmarks">
+        <h2>Near South Side site estimates</h2>
+        <p id="bidNote"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Gross acres</th>
+                <th>Lower quartile bid</th>
+                <th>Median bid</th>
+                <th>Upper quartile bid</th>
+              </tr>
+            </thead>
+            <tbody id="bids"></tbody>
+          </table>
+        </div>
+        <p>
+          The first three sites use mapped exterior footprints. The
+          <a
+            href="https://dceo.illinois.gov/content/dam/soi/en/web/dceo/aboutdceo/reportsrequiredbystatute/one-central-feasibility-study-2025.pdf#page=10"
+            >ONE Central study</a
+          >
+          gives an approximate site area. These hypothetical bids exclude demolition, land assembly,
+          infrastructure and legal constraints. Negative bids indicate a subsidy requirement.
+        </p>
+      </section>
+      <details id="method" class="panel">
+        <summary>How the model works &amp; data sources</summary>
+        <p>
+          <b>Comparable buildings.</b> We matched 2023 Cook County assessments and 2024 parcel locations
+          to <a href="https://datacatalog.cookcountyil.gov/d/csik-bsws">commercial valuations</a> for
+          mid- and high-rise multifamily properties built in 2000–2021 with at least 50 units. Each
+          building counts once. The 2023 comparison divides each parcel's Board total by its assessment
+          level, then sums across the building. The default uses the 2024 assessor market value per
+          building square foot. Existing buildings are imperfect proxies for new construction. The
+          differences between years can reflect assessment methods.
+        </p>
+        <p>
+          <b>Private economics.</b> Floor area equals acres × 43,560 × floor area ratio (FAR). The
+          residual bid is completed value divided by one plus the developer margin, less vertical cost. A
+          negative bid is the subsidy needed to meet that margin. The funding gap subtracts the signed
+          bid from infrastructure cost, assuming public ownership and no tax financing.
+        </p>
+        <p>
+          <b>Cost assumptions.</b> The starting $387 per square foot comes from a
+          <a
+            href="https://www.furmancenter.org/wp-content/uploads/ee-legacy/2025.05.01_Mayoral_Forum_Program_Final.pdf#page=6"
+            >2024 Chicago high-rise benchmark</a
+          >. We add $3 per square foot times the square of FAR above six. Adjust base cost to allow for
+          other development expenses. Deck cost scales with acres. Additional access spending funds
+          connections like streets and transit.
+        </p>
+        <p>
+          <b>Social value.</b> We subtract vertical costs, forgone alternatives, infrastructure and
+          discounted operations from completed value plus discounted external benefits. Operations
+          include $2 per square foot per year for services plus annual maintenance. Private profit and
+          funding transfers stay out of this calculation. The benefit input is annual value at 35 acres
+          and $500M of access. It scales by 2 × acres / (35 + acres) and 2 × access / (500 + access),
+          where access is in millions. Count only benefits outside property values.
+        </p>
+        <p>
+          <b>Search limits.</b> The search tries 5–50 acres in steps of five, FAR 2–12 in whole steps and
+          $0–1B of access in $50M steps, subject to the selected limits. The budget covers the deck and
+          access only. No build has zero incremental value. The search allows subsidy and assumes
+          buildable sites. Site capacity, rights, absorption, phasing, displacement, and financing
+          require separate review.
+        </p>
+        <p>
+          <b>Screening estimates in constant 2024 dollars.</b> Benefits, cost adjustments, access
+          response, discounting and project limits are illustrative assumptions. Results depend on those
+          inputs and do not establish project feasibility.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

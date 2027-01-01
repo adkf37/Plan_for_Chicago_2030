@@ -11,10 +11,15 @@ interactive web map and accompanying policy website.
 | Geospatial analysis | GeoPandas, Shapely, osmnx |
 | Interactive mapping | Deck.gl (frontend) + PyDeck (standalone maps) + PMTiles (vector tiles) |
 | Scenario modelling | Rule-based upzoning + historical appreciation rates |
+| Capital investment | [Rail deck calculator](site/investment.html) and [Python optimization guide](docs/capital_investment.md) |
 | Property values | Cook County Assessor data (1999–2025) |
 | Website | Static HTML/CSS/JS in `site/` (GitHub Pages) |
 
 ## Quick Start
+
+Open [the investment calculator](site/investment.html) in a browser for an offline
+scenario comparison. Run `python -m src.capital_investment` for the four Chicago
+markets using the bundled benchmark data.
 
 ### Option A — Local Python environment
 

@@ -1,5 +1,9 @@
 # Economics of creating urban land
 
+For Chicago comparable buildings, interactive scenarios and constrained design
+search, see the [capital investment guide](capital_investment.md). Its defaults
+are separate from the illustrative example below.
+
 A reusable screening model for rail decks, air-rights development and other
 land-creation projects. See [Tracks to lake](tracks_to_lake.md) for the local
 design context. The example is hypothetical, not a forecast of ONE Central

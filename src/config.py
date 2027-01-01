@@ -95,6 +95,8 @@ TRANSIT_SHED_MAP = MAPS_DIR / "transit_shed_map.html"
 # Site / web-map data (optimised GeoJSON for MapLibre)
 SITE_DIR = PROJECT_ROOT / "site"
 SITE_DATA_DIR = SITE_DIR / "data"
+CAPITAL_BENCHMARKS = REFERENCE_DIR / "capital_benchmarks.json"
+CAPITAL_SITE_DATA = SITE_DATA_DIR / "capital.js"
 SOLDIER_FIELD_ASSETS = SITE_DIR / "assets" / "soldier-field"
 SOLDIER_FIELD_TEMPLATE = SITE_DIR / "templates" / "soldier_field.html"
 SOLDIER_FIELD_COPY = PROJECT_ROOT / "docs" / "soldier_field_map_copy.txt"
@@ -108,6 +110,8 @@ VISUALIZATIONS_DIR = REPORTS_DIR / "visualizations"
 
 # Cache
 CACHE_DIR = PROJECT_ROOT / "cache"
+CAPITAL_BUILDINGS = CACHE_DIR / "capital_multifamily.json"
+COMMERCIAL_VALUATION_URL = "https://datacatalog.cookcountyil.gov/resource/csik-bsws.json"
 SOLDIER_FIELD_SOURCE_DIR = CACHE_DIR / "soldier_field_sources"
 SOLDIER_FIELD_MAP = MAPS_DIR / "soldier_field_analysis_map.html"
 SOLDIER_FIELD_FIGURE = VISUALIZATIONS_DIR / "soldier_field_boundaries.png"
